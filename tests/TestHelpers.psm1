@@ -5,16 +5,29 @@ $script:RepositoryRoot = Split-Path -Parent $PSScriptRoot
 
 function Get-RepositoryRoot { return $script:RepositoryRoot }
 
+function Get-LongPath {
+    # TEMP may be an 8.3 short path (RUNNER~1); programs report the long form.
+    param([string]$Path)
+    if (-not ('MoorkeepTests.NativePath' -as [type])) {
+        Add-Type -Namespace MoorkeepTests -Name NativePath -MemberDefinition '[DllImport("kernel32.dll", CharSet = CharSet.Unicode)] public static extern uint GetLongPathName(string shortPath, System.Text.StringBuilder longPath, uint size);'
+    }
+    $buffer = New-Object System.Text.StringBuilder 1024
+    if ([MoorkeepTests.NativePath]::GetLongPathName($Path, $buffer, 1024) -eq 0) { return $Path }
+    return $buffer.ToString()
+}
+
+function Get-TestRoot { return (Get-LongPath ([System.IO.Path]::GetTempPath())).TrimEnd('\') }
+
 function New-TestDirectory {
     param([string]$Label = 'case')
-    $path = Join-Path ([System.IO.Path]::GetTempPath()) ("moorkeep-test-$Label-" + [Guid]::NewGuid().ToString('N').Substring(0, 10))
+    $path = Join-Path (Get-TestRoot) ("moorkeep-test-$Label-" + [Guid]::NewGuid().ToString('N').Substring(0, 10))
     [void][System.IO.Directory]::CreateDirectory($path)
     return $path
 }
 
 function Remove-TestDirectory {
     param([string]$Path)
-    if (-not $Path -or $Path -notlike (Join-Path ([System.IO.Path]::GetTempPath()) 'moorkeep-test-*')) { return }
+    if (-not $Path -or $Path -notlike (Join-Path (Get-TestRoot) 'moorkeep-test-*')) { return }
     for ($attempt = 0; $attempt -lt 20; $attempt++) {
         try {
             if ([System.IO.Directory]::Exists($Path)) { [System.IO.Directory]::Delete($Path, $true) }

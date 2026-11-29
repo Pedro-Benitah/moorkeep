@@ -15,7 +15,8 @@ COMPILER = os.path.join(SYSTEM_ROOT, r"Microsoft.NET\Framework64\v4.0.30319\csc.
 
 class Sandbox:
     def __init__(self, parent=None):
-        self.root = tempfile.mkdtemp(prefix="moorkeep-test-e2e-", dir=parent)
+        # realpath expands an 8.3 TEMP such as RUNNER~1, which programs report in long form.
+        self.root = os.path.realpath(tempfile.mkdtemp(prefix="moorkeep-test-e2e-", dir=parent))
         self.bin = self._folder("bin")
         self.fake = self._folder("fake")
         self.state = self._folder("state")

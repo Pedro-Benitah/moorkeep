@@ -19,6 +19,12 @@ $failures = @()
 
 Write-Host "PowerShell $($PSVersionTable.PSVersion) ($($PSVersionTable.PSEdition))"
 
+if ($Step -in 'All', 'Test') {
+    # Load the pinned Pester first. While analysing the tests, PSScriptAnalyzer
+    # auto-loads whatever Pester is installed, and two versions cannot coexist.
+    Import-Module (Join-Path $modules 'Pester\6.2.0\Pester.psd1') -Force
+}
+
 if ($Step -in 'All', 'Analyze') {
     $files = foreach ($folder in 'src', 'scripts', 'tests') {
         Get-ChildItem -LiteralPath (Join-Path $root $folder) -Recurse -File |
@@ -51,7 +57,6 @@ if ($Step -in 'All', 'Analyze') {
 }
 
 if ($Step -in 'All', 'Test') {
-    Import-Module (Join-Path $modules 'Pester\6.2.0\Pester.psd1') -Force
     $configuration = New-PesterConfiguration
     $configuration.Run.Path = @(
         (Join-Path $root 'tests\Unit'),
