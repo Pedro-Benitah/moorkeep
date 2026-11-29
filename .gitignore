@@ -1,0 +1,6 @@
+.tools/
+out/
+*.tmp
+__pycache__/
+*.log
+config.local.json
