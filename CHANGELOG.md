@@ -3,6 +3,15 @@
 All notable changes are listed here. The project follows [Semantic Versioning](https://semver.org/).
 While the version is below 1.0.0, minor releases may change the configuration or command line.
 
+## [0.1.1] - 2026-11-29
+
+### Fixed
+
+- `-WhatIf` previews of `Install.ps1`, `Update.ps1` and `Rollback.ps1` failed in Windows PowerShell 5.1
+  when they verified file hashes. Nothing was changed by the failed previews. In 0.1.0, run the
+  install command without `-WhatIf`. The tests now run previews as a separate `powershell -File`
+  process, as the documentation does.
+
 ## [0.1.0] - 2026-11-29
 
 First public release.

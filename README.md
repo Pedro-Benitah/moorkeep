@@ -63,25 +63,25 @@ No administrator rights and no third-party PowerShell modules are needed to run 
 2. In PowerShell, in that folder, verify the download. The two hashes must match:
 
    ```powershell
-   (Get-FileHash .\moorkeep-0.1.0.zip -Algorithm SHA256).Hash.ToLower()
+   (Get-FileHash .\moorkeep-0.1.1.zip -Algorithm SHA256).Hash.ToLower()
    Get-Content .\SHA256SUMS.txt
    ```
 
    With the GitHub CLI you can also verify where the package was built:
-   `gh attestation verify .\moorkeep-0.1.0.zip --repo Pedro-Benitah/moorkeep`
+   `gh attestation verify .\moorkeep-0.1.1.zip --repo Pedro-Benitah/moorkeep`
 
 3. Only after verifying, remove the "downloaded from the internet" mark and extract:
 
    ```powershell
-   Unblock-File .\moorkeep-0.1.0.zip
-   Expand-Archive .\moorkeep-0.1.0.zip -DestinationPath .
+   Unblock-File .\moorkeep-0.1.1.zip
+   Expand-Archive .\moorkeep-0.1.1.zip -DestinationPath .
    ```
 
 4. Preview, then install:
 
    ```powershell
-   powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\moorkeep-0.1.0\scripts\Install.ps1 -DesktopShortcut -WhatIf
-   powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\moorkeep-0.1.0\scripts\Install.ps1 -DesktopShortcut
+   powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\moorkeep-0.1.1\scripts\Install.ps1 -DesktopShortcut -WhatIf
+   powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\moorkeep-0.1.1\scripts\Install.ps1 -DesktopShortcut
    ```
 
 5. Check the setup:
@@ -135,7 +135,7 @@ Without configuration, Moorkeep uses whatever environment it was started with, e
 `claude` yourself. Profiles let one launcher serve separate Claude Code configuration folders:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\moorkeep-0.1.0\scripts\Install.ps1 `
+powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\moorkeep-0.1.1\scripts\Install.ps1 `
   -ProfileName work -ConfigDirectory '%USERPROFILE%\.claude-work' -DesktopShortcut -ShortcutName 'Claude (work)'
 ```
 

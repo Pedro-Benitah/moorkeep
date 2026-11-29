@@ -46,6 +46,19 @@ The first runs on the hosted runner failed and exposed problems the local machin
 analysis auto-loaded the runner's older Pester, `TEMP` was an 8.3 short path, and on a UTF-8 console
 a byte order mark ahead of redirected input swallowed the first menu key.
 
+### 0.1.1
+
+Checking the published 0.1.0 package by following the README literally showed that the documented
+`-WhatIf` preview failed, although a test existed: it ran the installer inside the test process.
+`tests/Install/Preview.Tests.ps1` now runs previews with `powershell -File`; three of its four cases
+failed before the fix. With the fix: 187 passed locally on Windows PowerShell 5.1. Results on both
+shells are on the Actions page.
+
+The published 0.1.0 package was also verified from outside: SHA-256 matched `SHA256SUMS.txt`,
+`gh attestation verify` tied it to the release workflow and tagged commit, its 30 program files were
+identical to an anonymous clone of the tag, and install, `doctor` and uninstall worked in a temporary
+folder.
+
 ### Observed with the real Claude Code
 
 Local machine, 2026-11-28. Claude Code 2.1.332, installed launcher built from the release package,

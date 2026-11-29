@@ -45,7 +45,7 @@ Sem configuração, o Moorkeep usa o ambiente com que foi iniciado, como se voc�
 Para perfis separados, veja [configuration](configuration.md). Exemplo de instalação:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\moorkeep-0.1.0\scripts\Install.ps1 `
+powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\moorkeep-0.1.1\scripts\Install.ps1 `
   -ProfileName trabalho -ConfigDirectory '%USERPROFILE%\.claude-trabalho' -Language pt-BR `
   -DesktopShortcut -ShortcutName 'Claude (trabalho)'
 ```
