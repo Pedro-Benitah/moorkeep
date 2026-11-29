@@ -28,6 +28,13 @@ function Clear-PendingInput {
 }
 
 function Read-RedirectedLine {
+    # A UTF-8 writer may put a byte order mark before the first line.
+    $line = Read-StandardInputLine
+    if ($null -eq $line) { return $null }
+    return $line.TrimStart([char]0xFEFF)
+}
+
+function Read-StandardInputLine {
     return [Console]::In.ReadLine()
 }
 

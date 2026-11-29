@@ -437,6 +437,13 @@ Describe 'Menu input' {
             Read-MenuKey | Should -Be 'X'
         }
     }
+    It 'ignores a byte order mark before redirected input' {
+        InModuleScope Moorkeep {
+            Mock Test-InputRedirected { $true }
+            Mock Read-StandardInputLine { return "$([char]0xFEFF)n" }
+            Read-MenuKey | Should -Be 'N'
+        }
+    }
     It 'rejects out-of-range list choices' {
         InModuleScope Moorkeep {
             Select-ListEntry -Answer ' 2 ' -Count 3 | Should -Be 1

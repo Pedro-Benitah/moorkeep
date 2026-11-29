@@ -169,8 +169,19 @@ function Invoke-TestProcess {
         if ($null -eq $value) { [Environment]::SetEnvironmentVariable($name, [NullString]::Value) }
         else { [Environment]::SetEnvironmentVariable($name, [string]$value) }
     }
+    # On a UTF-8 console, .NET Framework writes a byte order mark to the child's stdin
+    # before the first key. Use an encoding without one while the writer is created.
+    $inputEncoding = $null
+    try {
+        if ([Console]::InputEncoding.GetPreamble().Length -gt 0) {
+            $inputEncoding = [Console]::InputEncoding
+            [Console]::InputEncoding = New-Object System.Text.UTF8Encoding($false)
+        }
+    }
+    catch { Write-Verbose 'No console input encoding to adjust.' }
     try { $process = [System.Diagnostics.Process]::Start($startInfo) }
     finally {
+        if ($inputEncoding) { [Console]::InputEncoding = $inputEncoding }
         foreach ($name in $previous.Keys) {
             if ($null -eq $previous[$name]) { [Environment]::SetEnvironmentVariable($name, [NullString]::Value) }
             else { [Environment]::SetEnvironmentVariable($name, $previous[$name]) }
