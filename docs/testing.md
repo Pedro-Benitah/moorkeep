@@ -27,19 +27,30 @@ python -m unittest discover -s tests/E2E -v
 
 Current CI results are on the [Actions page](https://github.com/Pedro-Benitah/moorkeep/actions/workflows/ci.yml).
 
-## Results before the first release (local machine, 2026-11-28)
+## Results before the first release
 
-| Check | Result |
-| --- | --- |
-| Pester 6.2.0, Windows PowerShell 5.1 | 182 passed, 0 failed |
-| Console end-to-end | 8 passed, 0 failed |
-| PSScriptAnalyzer 1.25.0 | 0 findings (exceptions are listed in the two settings files or next to the code) |
-| Mutation spot check | with three security fixes removed from a copy, the five matching regression tests failed |
+| Check | Local machine | GitHub `windows-2025` runner |
+| --- | --- | --- |
+| Pester 6.2.0, Windows PowerShell 5.1 | 183 passed, 0 failed | 183 passed, 0 failed (5.1.26100.33822) |
+| Pester 6.2.0, PowerShell 7 | not available | 183 passed, 0 failed (7.6.10) |
+| Console end-to-end | 8 passed | 8 passed |
+| PSScriptAnalyzer 1.25.0 | 0 findings | 0 findings on both shells |
+| gitleaks 8.30.1, full history | no leaks | no leaks |
+| Package: build, install from the zip, run, uninstall | covered by tests | passed |
+
+Exceptions to analyzer rules are listed in the two settings files or next to the code. As a mutation
+spot check, three security fixes were removed from a copy of the code and the five matching
+regression tests failed.
+
+The first runs on the hosted runner failed and exposed problems the local machine had hidden: static
+analysis auto-loaded the runner's older Pester, `TEMP` was an 8.3 short path, and on a UTF-8 console
+a byte order mark ahead of redirected input swallowed the first menu key.
 
 ### Observed with the real Claude Code
 
-Claude Code 2.1.332, installed launcher built from the release package, disposable sessions in a
-temporary folder, in a pseudo console:
+Local machine, 2026-11-28. Claude Code 2.1.332, installed launcher built from the release package,
+disposable sessions in a temporary folder, in a pseudo console. The only change to the launcher after
+this run is the byte order mark handling for redirected input.
 
 | Scenario | Result |
 | --- | --- |
@@ -55,7 +66,7 @@ temporary folder, in a pseudo console:
 | Environment | Status |
 | --- | --- |
 | Windows 11 Pro (build 26300), Windows PowerShell 5.1.26100 | Tested locally, including the real Claude Code run above |
-| GitHub `windows-2025` runner, Windows PowerShell 5.1 and PowerShell 7 | Automated suite with the simulated claude, in CI |
+| GitHub `windows-2025` runner, Windows PowerShell 5.1.26100 and PowerShell 7.6.10 | Automated suite with the simulated claude, in CI |
 | PowerShell 7 as host for real daily use | Not verified. The installed shim always uses 5.1 |
 | Windows 10, Windows Terminal older than 1.25, Group Policy restrictions | Not tested |
 | npm-installed `claude.cmd` | Only with a simulated batch file |

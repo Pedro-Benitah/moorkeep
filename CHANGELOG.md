@@ -3,7 +3,7 @@
 All notable changes are listed here. The project follows [Semantic Versioning](https://semver.org/).
 While the version is below 1.0.0, minor releases may change the configuration or command line.
 
-## [0.1.0] - 2026-11-28
+## [0.1.0] - 2026-11-29
 
 First public release.
 
