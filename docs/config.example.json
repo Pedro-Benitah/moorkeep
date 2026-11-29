@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "defaultProfile": "default",
+  "profiles": {
+    "default": {},
+    "native": { "configDir": "default" },
+    "work": {
+      "configDir": "%USERPROFILE%\\.claude-work",
+      "removeEnvironment": ["ANTHROPIC_API_KEY", "ANTHROPIC_BASE_URL"]
+    }
+  },
+  "openAgentViewAfterBackground": true,
+  "claudePath": null,
+  "language": "auto"
+}

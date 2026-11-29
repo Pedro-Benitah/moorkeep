@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" width="920" height="520" role="img" aria-label="Moorkeep demo: after /bg the window returns to the menu and opens the agent view">
+<style>
+text{font-family:Consolas,'Cascadia Mono',Menlo,monospace;font-size:13px;fill:#d6deeb;white-space:pre}
+.caption{font-size:13px;fill:#7fdbca;font-weight:bold}
+.frame{opacity:0;animation:show 16s infinite}
+@keyframes show{0%{opacity:1}24.99%{opacity:1}25.00%{opacity:0}100%{opacity:0}}
+.f0{animation-delay:0s}
+.f1{animation-delay:4s}
+.f2{animation-delay:8s}
+.f3{animation-delay:12s}
+@media (prefers-reduced-motion:reduce){.frame{animation:none}.f0{opacity:1}}
+</style>
+<rect width="920" height="520" rx="10" fill="#0b1526"/>
+<circle cx="20" cy="18" r="5" fill="#ff5f56"/>
+<circle cx="38" cy="18" r="5" fill="#ffbd2e"/>
+<circle cx="56" cy="18" r="5" fill="#27c93f"/>
+<text x="84" y="22" fill="#8296b0">Moorkeep (real launcher, simulated claude, synthetic data)</text>
+<g class="frame f0">
+<text class="caption" x="16" y="44">1. The menu stays open</text>
+<text xml:space="preserve" x="16" y="79">------------------------------------------------------------------------------------------------------------------------</text>
+<text xml:space="preserve" x="16" y="96"> Moorkeep 0.1.0  |  profile: default</text>
+<text xml:space="preserve" x="16" y="113"> Claude config:  (Claude Code default location)</text>
+<text xml:space="preserve" x="16" y="130"> Working folder: C:\demo\projects\storefront-api</text>
+<text xml:space="preserve" x="16" y="147"> Active sessions: 1 in background, 0 in other windows</text>
+<text xml:space="preserve" x="16" y="164">   3fa9c1d2  working  fix-flaky-checkout-test  (C:\demo\projects\storefront-api)</text>
+<text xml:space="preserve" x="16" y="181">------------------------------------------------------------------------------------------------------------------------</text>
+<text xml:space="preserve" x="16" y="198">  [Enter] Agent view: see, open, create and manage background sessions</text>
+<text xml:space="preserve" x="16" y="215">  [N] New session in this folder</text>
+<text xml:space="preserve" x="16" y="232">  [C] Continue the latest conversation of this folder</text>
+<text xml:space="preserve" x="16" y="249">  [R] Resume a conversation (picker; Ctrl+A there shows all folders)</text>
+<text xml:space="preserve" x="16" y="266">  [A] Attach to a background session</text>
+<text xml:space="preserve" x="16" y="283">  [P] Change working folder</text>
+<text xml:space="preserve" x="16" y="300">  [T] Open another Moorkeep tab (parallel sessions)</text>
+<text xml:space="preserve" x="16" y="317">  [S] PowerShell with this profile (claude logs, stop, rm ...)</text>
+<text xml:space="preserve" x="16" y="334">  [?] Help     [X] Exit (background sessions keep running)</text>
+<text xml:space="preserve" x="16" y="351"> Choice:</text>
+</g>
+<g class="frame f1">
+<text class="caption" x="16" y="44">2. Inside a session, /bg is typed</text>
+<text xml:space="preserve" x="16" y="62">(simulated Claude Code session)</text>
+<text xml:space="preserve" x="16" y="96">&gt; add an order export endpoint</text>
+<text xml:space="preserve" x="16" y="113">  working on it...</text>
+<text xml:space="preserve" x="16" y="147">&gt; /bg</text>
+</g>
+<g class="frame f2">
+<text class="caption" x="16" y="44">3. Moorkeep keeps the window and opens the agent view</text>
+<text xml:space="preserve" x="16" y="62">(simulated Claude Code agent view)</text>
+<text xml:space="preserve" x="16" y="96">  Working</text>
+<text xml:space="preserve" x="16" y="113">    add-order-export          writing the endpoint</text>
+<text xml:space="preserve" x="16" y="130">    fix-flaky-checkout-test   running the test suite</text>
+<text xml:space="preserve" x="16" y="164">  &gt; describe a task for a new session</text>
+</g>
+<g class="frame f3">
+<text class="caption" x="16" y="44">4. Back to the menu, both sessions still running</text>
+<text xml:space="preserve" x="16" y="62">(simulated Claude Code agent view)</text>
+<text xml:space="preserve" x="16" y="96">  Working</text>
+<text xml:space="preserve" x="16" y="113">    add-order-export          writing the endpoint</text>
+<text xml:space="preserve" x="16" y="130">    fix-flaky-checkout-test   running the test suite</text>
+<text xml:space="preserve" x="16" y="164">  &gt; describe a task for a new session</text>
+<text xml:space="preserve" x="16" y="198">------------------------------------------------------------------------------------------------------------------------</text>
+<text xml:space="preserve" x="16" y="215"> Moorkeep 0.1.0  |  profile: default</text>
+<text xml:space="preserve" x="16" y="232"> Claude config:  (Claude Code default location)</text>
+<text xml:space="preserve" x="16" y="249"> Working folder: C:\demo\projects\storefront-api</text>
+<text xml:space="preserve" x="16" y="266"> Active sessions: 2 in background, 0 in other windows</text>
+<text xml:space="preserve" x="16" y="283">   3fa9c1d2  working  fix-flaky-checkout-test  (C:\demo\projects\storefront-api)</text>
+<text xml:space="preserve" x="16" y="300">   7c9e2f10  working  add-order-export  (C:\demo\projects\storefront-api)</text>
+<text xml:space="preserve" x="16" y="317">------------------------------------------------------------------------------------------------------------------------</text>
+<text xml:space="preserve" x="16" y="334">  [Enter] Agent view: see, open, create and manage background sessions</text>
+<text xml:space="preserve" x="16" y="351">  [N] New session in this folder</text>
+<text xml:space="preserve" x="16" y="368">  [C] Continue the latest conversation of this folder</text>
+<text xml:space="preserve" x="16" y="385">  [R] Resume a conversation (picker; Ctrl+A there shows all folders)</text>
+<text xml:space="preserve" x="16" y="402">  [A] Attach to a background session</text>
+<text xml:space="preserve" x="16" y="419">  [P] Change working folder</text>
+<text xml:space="preserve" x="16" y="436">  [T] Open another Moorkeep tab (parallel sessions)</text>
+<text xml:space="preserve" x="16" y="453">  [S] PowerShell with this profile (claude logs, stop, rm ...)</text>
+<text xml:space="preserve" x="16" y="470">  [?] Help     [X] Exit (background sessions keep running)</text>
+<text xml:space="preserve" x="16" y="487"> Choice:</text>
+</g>
+</svg>
