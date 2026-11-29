@@ -1,0 +1,105 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "release/**"]
+  pull_request:
+  workflow_call:
+
+# Read-only token. Pull requests from forks run with no secrets; pull_request_target is not used.
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Analyze and test (${{ matrix.shell }})
+    strategy:
+      fail-fast: false
+      matrix:
+        shell: [powershell, pwsh]
+    runs-on: windows-2025
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Show versions
+        run: $PSVersionTable
+      - name: Get pinned tools (hash verified)
+        run: ./scripts/dev/Get-DevTools.ps1
+      - name: Syntax, PSScriptAnalyzer and Pester
+        run: ./scripts/dev/Invoke-Checks.ps1 -ResultPath out/pester-${{ matrix.shell }}.xml
+      - name: Keep test results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pester-${{ matrix.shell }}
+          path: out/pester-${{ matrix.shell }}.xml
+          if-no-files-found: warn
+
+  console:
+    name: Console end-to-end (ConPTY)
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Real console, simulated claude
+        run: python -m unittest discover -s tests/E2E -v
+
+  hygiene:
+    name: Secrets and publishable content
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Get pinned tools (hash verified)
+        shell: powershell
+        run: ./scripts/dev/Get-DevTools.ps1 -IncludeGitleaks
+      - name: gitleaks over the full history
+        shell: powershell
+        run: ./.tools/gitleaks/8.30.1/gitleaks.exe git --redact --no-banner --exit-code 1 .
+      - name: Allow list, personal data and commit identities
+        shell: powershell
+        run: ./scripts/dev/Test-Publishable.ps1
+
+  package:
+    name: Build and verify the package
+    needs: [test, console, hygiene]
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build
+        shell: powershell
+        run: ./scripts/dev/Build-Release.ps1
+      - name: Install from the built archive into a temporary folder
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $version = (Get-Content VERSION).Trim()
+          $work = Join-Path $env:RUNNER_TEMP 'smoke'
+          Expand-Archive "out/moorkeep-$version.zip" -DestinationPath $work
+          & "$work/moorkeep-$version/scripts/Install.ps1" -InstallRoot "$work/install" -ConfigPath "$work/config.json"
+          $env:MOORKEEP_NO_PAUSE = '1'
+          $env:MOORKEEP_CONFIG = "$work/config.json"
+          $reported = & "$work/install/moorkeep.cmd" version
+          if ($reported.Trim() -ne $version) { throw "Installed launcher reports '$reported'" }
+          & "$work/install/versions/$version/scripts/Uninstall.ps1" -InstallRoot "$work/install" -ConfigPath "$work/config.json" -StateDirectory "$work/state"
+          if (Test-Path "$work/install") { throw 'Uninstall left the install folder behind' }
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: package
+          path: |
+            out/moorkeep-*.zip
+            out/SHA256SUMS.txt
+          if-no-files-found: error

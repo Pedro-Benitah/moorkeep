@@ -1,0 +1,29 @@
+name: Bug report
+description: Something does not work as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Do not paste tokens, keys, transcripts, session names or personal paths. For security problems, use private vulnerability reporting."
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of "moorkeep doctor"
+      description: Review it first and replace your user name and folder names.
+      render: text
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version and terminal

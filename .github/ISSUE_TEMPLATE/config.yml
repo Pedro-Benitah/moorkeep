@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/Pedro-Benitah/moorkeep/security/advisories/new
+    about: Please report vulnerabilities privately.
+  - name: Problems with Claude Code itself
+    url: https://github.com/anthropics/claude-code/issues
+    about: Moorkeep is unofficial and cannot fix the CLI.
