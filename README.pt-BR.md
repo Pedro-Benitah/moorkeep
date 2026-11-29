@@ -64,25 +64,25 @@ Não precisa de administrador nem de módulos PowerShell de terceiros para funci
 2. No PowerShell, nessa pasta, confira o download. Os dois hashes precisam ser iguais:
 
    ```powershell
-   (Get-FileHash .\moorkeep-0.1.0.zip -Algorithm SHA256).Hash.ToLower()
+   (Get-FileHash .\moorkeep-0.1.1.zip -Algorithm SHA256).Hash.ToLower()
    Get-Content .\SHA256SUMS.txt
    ```
 
    Com o GitHub CLI também dá para conferir onde o pacote foi gerado:
-   `gh attestation verify .\moorkeep-0.1.0.zip --repo Pedro-Benitah/moorkeep`
+   `gh attestation verify .\moorkeep-0.1.1.zip --repo Pedro-Benitah/moorkeep`
 
 3. Só depois de conferir, remova a marca de "baixado da internet" e extraia:
 
    ```powershell
-   Unblock-File .\moorkeep-0.1.0.zip
-   Expand-Archive .\moorkeep-0.1.0.zip -DestinationPath .
+   Unblock-File .\moorkeep-0.1.1.zip
+   Expand-Archive .\moorkeep-0.1.1.zip -DestinationPath .
    ```
 
 4. Veja a prévia e instale:
 
    ```powershell
-   powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\moorkeep-0.1.0\scripts\Install.ps1 -DesktopShortcut -Language pt-BR -WhatIf
-   powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\moorkeep-0.1.0\scripts\Install.ps1 -DesktopShortcut -Language pt-BR
+   powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\moorkeep-0.1.1\scripts\Install.ps1 -DesktopShortcut -Language pt-BR -WhatIf
+   powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\moorkeep-0.1.1\scripts\Install.ps1 -DesktopShortcut -Language pt-BR
    ```
 
 5. Confira a instalação:

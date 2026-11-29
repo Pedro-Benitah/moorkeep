@@ -110,6 +110,20 @@ function Remove-OwnedDirectory {
     [System.IO.Directory]::Delete($full, $true)
 }
 
+function Get-Sha256 {
+    # Not Get-FileHash: in Windows PowerShell 5.1 it is a script function that inherits
+    # -WhatIf, stops resolving the path and breaks every preview that verifies files.
+    param([Parameter(Mandatory = $true)][string]$Path)
+
+    $stream = [System.IO.File]::OpenRead($Path)
+    try {
+        $algorithm = [System.Security.Cryptography.SHA256]::Create()
+        try { return [System.BitConverter]::ToString($algorithm.ComputeHash($stream)).Replace('-', '').ToLowerInvariant() }
+        finally { $algorithm.Dispose() }
+    }
+    finally { $stream.Dispose() }
+}
+
 function Get-FileManifest {
     # "<sha256>  <relative/path>" lines, sorted, excluding the manifest itself.
     param([Parameter(Mandatory = $true)][string]$Directory)
@@ -118,7 +132,7 @@ function Get-FileManifest {
     $lines = foreach ($file in Get-ChildItem -LiteralPath $Directory -Recurse -File -Force) {
         $relative = $file.FullName.Substring($base.Length).Replace('\', '/')
         if ($relative -ne $script:ManifestName) {
-            '{0}  {1}' -f (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant(), $relative
+            '{0}  {1}' -f (Get-Sha256 -Path $file.FullName), $relative
         }
     }
     return @($lines | Sort-Object { $_.Substring(66) })

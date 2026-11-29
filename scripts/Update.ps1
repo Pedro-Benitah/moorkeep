@@ -39,7 +39,7 @@ $work = Join-Path ([System.IO.Path]::GetTempPath()) "moorkeep-update-$([Guid]::N
 try {
     $copy = Join-Path $work 'package.zip'
     [System.IO.File]::Copy($PackagePath, $copy)
-    $actual = (Get-FileHash -LiteralPath $copy -Algorithm SHA256).Hash
+    $actual = Get-Sha256 -Path $copy
     if ($actual -ne $expected) { throw "Checksum mismatch for '$name'. The package was not installed." }
 
     $extracted = Join-Path $work 'content'
